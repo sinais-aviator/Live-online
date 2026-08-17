@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080808">
+
+  <title>Aviator – Registre-se Agora</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #080808;
+      --gold: #ffc400;
+      --green: #60c653;
+      --green-dark: #4db547;
+      --white: #fff;
+      --gray: #c7c7c7;
+      --red: #ff3030;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100svh;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    .page {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 25px 18px 115px;
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(255, 196, 0, 0.04) 0%,
+          transparent 45%
+        ),
+        #080808;
+    }
+
+    .main-card {
+      width: min(92vw, 600px);
+      background: #000;
+      border-radius: 30px;
+      padding: 55px 28px 48px;
+      text-align: center;
+
+      border: 1px solid rgba(255, 196, 0, 0.12);
+
+      box-shadow:
+        0 0 18px rgba(255, 196, 0, 0.18),
+        0 0 45px rgba(255, 196, 0, 0.08),
+        0 18px 60px rgba(0, 0, 0, 0.8);
+
+      animation: cardAppear .7s ease-out;
+    }
+
+    .brand {
+      font-size: clamp(43px, 13vw, 64px);
+      line-height: 1;
+      font-weight: 950;
+      letter-spacing: 2px;
+      color: var(--gold);
+
+      text-shadow:
+        0 0 5px rgba(255, 196, 0, .9),
+        0 0 15px rgba(255, 196, 0, .65),
+        0 0 32px rgba(255, 196, 0, .3);
+
+      animation: glow 2.5s infinite alternate;
+    }
+
+    .offer {
+      margin: 28px auto 22px;
+      max-width: 500px;
+
+      font-size: clamp(21px, 6vw, 30px);
+      line-height: 1.2;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .highlight {
+      color: var(--gold);
+      text-shadow: 0 0 12px rgba(255, 196, 0, .35);
+      white-space: nowrap;
+    }
+
+    .small-line {
+      display: block;
+      margin-top: 5px;
+      color: #fff;
+      font-size: .78em;
+    }
+
+    .subtitle {
+      font-size: clamp(25px, 7vw, 34px);
+      font-weight: 900;
+      margin-bottom: 18px;
+    }
+
+    .redirect-text {
+      color: var(--gray);
+      font-size: clamp(17px, 4.7vw, 21px);
+      line-height: 1.45;
+      margin: 0 auto 32px;
+      max-width: 450px;
+    }
+
+    #countdown {
+      color: var(--red);
+      font-size: 1.15em;
+      font-weight: 900;
+      display: inline-block;
+      min-width: 18px;
+    }
+
+    .register-btn {
+      width: 88%;
+      min-height: 76px;
+
+      border: none;
+      border-radius: 22px;
+
+      background: var(--green);
+      color: #fff;
+
+      font-size: clamp(20px, 5.5vw, 27px);
+      font-weight: 900;
+
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+
+      box-shadow:
+        0 8px 25px rgba(96, 198, 83, .22);
+
+      transition:
+        transform .15s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+
+      animation: buttonPulse 2.8s infinite;
+    }
+
+    .register-btn:hover {
+      background: var(--green-dark);
+      transform: translateY(-2px);
+    }
+
+    .register-btn:active {
+      transform: scale(.97);
+    }
+
+    /* NOTIFICAÇÃO */
+
+    .notification-wrapper {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+
+      display: flex;
+      justify-content: center;
+
+      padding: 0 15px;
+
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    .notification {
+      width: min(94vw, 610px);
+      min-height: 82px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      gap: 12px;
+      padding: 13px 18px;
+
+      background: #0d0d0d;
+
+      border-radius: 20px;
+      border-left: 6px solid var(--gold);
+
+      box-shadow:
+        0 8px 30px rgba(0,0,0,.65);
+
+      opacity: 0;
+      transform: translateY(25px);
+    }
+
+    .notification.show {
+      animation: notificationIn .5s ease forwards;
+    }
+
+    .notification.hide {
+      animation: notificationOut .45s ease forwards;
+    }
+
+    .notification-name {
+      color: #68d95b;
+      font-size: 17px;
+      line-height: 1.1;
+      font-weight: 900;
+      min-width: 100px;
+      text-align: left;
+    }
+
+    .notification-message {
+      color: #f1f1f1;
+      font-size: 16px;
+      line-height: 1.25;
+      text-align: center;
+    }
+
+    .notification-prize {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 17px;
+      min-width: 105px;
+      text-align: left;
+    }
+
+    @keyframes cardAppear {
+      from {
+        opacity: 0;
+        transform: translateY(25px) scale(.98);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 0 5px rgba(255,196,0,.7),
+          0 0 15px rgba(255,196,0,.45);
+      }
+
+      to {
+        text-shadow:
+          0 0 8px rgba(255,196,0,1),
+          0 0 22px rgba(255,196,0,.75),
+          0 0 40px rgba(255,196,0,.35);
+      }
+    }
+
+    @keyframes buttonPulse {
+      0%, 100% {
+        box-shadow:
+          0 8px 25px rgba(96,198,83,.2);
+      }
+
+      50% {
+        box-shadow:
+          0 8px 30px rgba(96,198,83,.4);
+      }
+    }
+
+    @keyframes notificationIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes notificationOut {
+      from {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      to {
+        opacity: 0;
+        transform: translateY(25px);
+      }
+    }
+
+    @media (max-width: 380px) {
+
+      .page {
+        padding: 18px 12px 105px;
+      }
+
+      .main-card {
+        width: 94vw;
+        padding: 42px 18px 36px;
+        border-radius: 25px;
+      }
+
+      .brand {
+        font-size: 43px;
+      }
+
+      .offer {
+        margin-top: 22px;
+        font-size: 19px;
+      }
+
+      .subtitle {
+        font-size: 23px;
+      }
+
+      .redirect-text {
+        font-size: 16px;
+      }
+
+      .register-btn {
+        width: 94%;
+        min-height: 68px;
+        border-radius: 18px;
+      }
+
+      .notification {
+        min-height: 70px;
+        gap: 7px;
+        padding: 10px 11px;
+        border-radius: 16px;
+      }
+
+      .notification-name,
+      .notification-prize {
+        font-size: 13px;
+        min-width: auto;
+      }
+
+      .notification-message {
+        font-size: 12px;
+      }
+    }
+
+    @media (min-width: 700px) {
+      .main-card {
+        padding: 65px 55px 55px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="page">
+
+    <section class="main-card">
+
+      <div class="brand">
+        AVIATOR
+      </div>
+
+      <div class="offer">
+        GANHASTE
+        <span class="highlight">5.000 MT</span>
+
+        <span class="small-line">
+          DE BÓNUS NO PRIMEIRO DEPÓSITO
+        </span>
+      </div>
+
+      <h1 class="subtitle">
+        REGISTRE-SE AGORA
+      </h1>
+
+      <p class="redirect-text">
+        Você será redirecionado(a) para a plataforma em
+        <span id="countdown">6</span>
+        segundos.
+      </p>
+
+      <button
+        type="button"
+        class="register-btn"
+        id="registerButton">
+        REGISTRE-SE AGORA
+      </button>
+
+    </section>
+
+  </main>
+
+
+  <!--
+    NOTIFICAÇÃO APENAS DEMONSTRATIVA.
+    Não representa registros reais.
+  -->
+
+  <div class="notification-wrapper">
+
+    <div
+      class="notification"
+      id="notification"
+      aria-live="polite">
+
+      <div
+        class="notification-name"
+        id="notificationName">
+        Ricardo Gomes
+      </div>
+
+      <div class="notification-message">
+        acabou de se registrar
+      </div>
+
+      <div
+        class="notification-prize"
+        id="notificationPrize">
+        25 Voos Grátis!
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script>
+
+    /*
+     * =====================================================
+     * LINK OFICIAL DE DIRECIONAMENTO
+     * =====================================================
+     */
+
+    const registrationLink =
+      "https://tracking.olabet.co.mz/C.ashx?btag=a_2010b_7c_&affid=1954&siteid=2010&adid=7&c=";
+
+
+    /*
+     * =====================================================
+     * REDIRECIONAMENTO
+     * =====================================================
+     */
+
+    let redirectStarted = false;
+
+    function redirectUser() {
+
+      if (redirectStarted) return;
+
+      redirectStarted = true;
+
+      window.location.href = registrationLink;
+    }
+
+
+    /*
+     * Botão
+     */
+
+    document
+      .getElementById("registerButton")
+      .addEventListener("click", redirectUser);
+
+
+    /*
+     * =====================================================
+     * CONTADOR
+     * =====================================================
+     */
+
+    let seconds = 6;
+
+    const countdown =
+      document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+
+      seconds--;
+
+      countdown.textContent = seconds;
+
+      if (seconds <= 0) {
+
+        clearInterval(timer);
+
+        setTimeout(() => {
+          redirectUser();
+        }, 300);
+
+      }
+
+    }, 1000);
+
+
+    /*
+     * =====================================================
+     * NOTIFICAÇÕES DEMONSTRATIVAS
+     * =====================================================
+     */
+
+    const demoNotifications = [
+      {
+        name: "Ricardo Gomes",
+        prize: "25 Voos Grátis!"
+      },
+      {
+        name: "Ana Maria",
+        prize: "25 Voos Grátis!"
+      },
+      {
+        name: "Carlos Manuel",
+        prize: "25 Voos Grátis!"
+      },
+      {
+        name: "João Paulo",
+        prize: "25 Voos Grátis!"
+      },
+      {
+        name: "Marta Silva",
+        prize: "25 Voos Grátis!"
+      }
+    ];
+
+    const notification =
+      document.getElementById("notification");
+
+    const notificationName =
+      document.getElementById("notificationName");
+
+    const notificationPrize =
+      document.getElementById("notificationPrize");
+
+    let notificationIndex = 0;
+
+
+    function showNotification() {
+
+      const item =
+        demoNotifications[notificationIndex];
+
+      notificationName.textContent =
+        item.name;
+
+      notificationPrize.textContent =
+        item.prize;
+
+      notification.classList.remove("hide");
+
+      notification.classList.add("show");
+
+
+      setTimeout(() => {
+
+        notification.classList.remove("show");
+
+        notification.classList.add("hide");
+
+      }, 4500);
+
+
+      notificationIndex++;
+
+      if (
+        notificationIndex >=
+        demoNotifications.length
+      ) {
+        notificationIndex = 0;
+      }
+    }
+
+
+    /*
+     * Primeira notificação
+     */
+
+    setTimeout(showNotification, 1000);
+
+
+    /*
+     * Alternar notificações
+     */
+
+    setInterval(() => {
+
+      showNotification();
+
+    }, 6000);
+
+  </script>
+
+</body>
+</html>
+```0
